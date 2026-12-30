@@ -200,3 +200,12 @@ nav.pages{align-items:center}nav.pages a.top{background:var(--gold);color:#1b0d0
 
 @media(max-width:760px){nav.pages{flex-wrap:wrap;overflow:visible;position:sticky;top:-98px;gap:0 18px;padding:4px 12px 6px}nav.pages a{padding:9px 0 7px;font-size:17px}nav.pages a.top{position:static;flex:0 0 100%;box-sizing:border-box;text-align:center;box-shadow:none;margin:4px 0 0;padding:10px;order:9}.zu{overflow-x:auto}.zu svg{width:720px;max-width:none}}
 .note.yoko{display:none}@media(max-width:760px){.note.yoko{display:block;margin:0 0 8px;font-weight:700}}
+
+/* BGM（2026-12-30） */
+#songs{list-style:none;margin:0 0 18px;padding:0}#songs li{display:flex;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--rule)}#songs li>div{flex:1;min-width:0}#songs b{display:block;font:700 21px/1.4 var(--min);color:var(--gold)}#songs span{font-size:16px}#songs a{white-space:nowrap;font-size:16px;color:var(--ink);padding:10px 0}
+.bgb{flex:none;min-width:116px;min-height:46px;padding:8px 14px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold);font-weight:700;font-size:17px;line-height:1;font-family:inherit;cursor:pointer}.bgb:hover,.bgb.on{background:var(--gold);color:#1b0d08}.bgb span{font-size:17px!important}
+.bgc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px}.bgc>span{color:var(--gold)}
+body:has(#bgbar){padding-bottom:130px}
+#bgbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:12px 22px calc(12px + env(safe-area-inset-bottom));background:#0b0605;border-top:2px solid var(--gold);color:#fff;font-size:17px}#bgbar.on{display:flex}#bgbar b{flex:1;min-width:180px}#bgbar button{min-height:46px;padding:8px 16px;border-radius:999px;border:1px solid #fff;background:none;color:#fff;font-weight:700;font-size:16px;line-height:1;font-family:inherit;cursor:pointer}#bgbar label{display:flex;align-items:center;gap:6px;min-height:46px;cursor:pointer}#bgbar input{width:22px;height:22px}#bgbar.err label,#bgbar.err span,#bgbar.err #bgF{display:none}
+@media(max-width:760px){#songs li{flex-wrap:wrap;gap:8px 14px}#songs a{flex:0 0 100%;padding:4px 0}#bgbar{gap:6px 12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));font-size:16px}#bgbar b{flex:1 0 55%}#bgbar{gap:6px 7px}#bgbar button{padding:8px 9px;font-size:15px;white-space:nowrap}#bgbar label{flex:1;gap:4px;font-size:15px;white-space:nowrap}#story .st-bar{gap:4px}#story .st-bar button{padding:7px 8px}}
+@media print{#bgbar,.bgc,#songs{display:none!important}}

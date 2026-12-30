@@ -7,6 +7,7 @@
   var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
+  var BG = window.GekiBgm && GekiBgm.theme ? GekiBgm : null, snd = false;
   var tch = ls('geki_story_tch') === '1';
   var prevWasBack = false, root, layers, cur = -1, open = false, lock = false, top = 0, hidden = [];
 
@@ -17,19 +18,20 @@
       '<div class="st-start"><div class="st-sub">どんなお話？</div>' +
       '<p>あらすじを、絵本のように見られます。画面を押すと進みます。</p>' +
       '<p class="st-tnote">先生は、下の「先生向け」を押すと、場面ごとの演じ方のコツも出ます。</p>' +
-      '<button type="button" class="st-go">あらすじを見る</button>' +
+      (BG ? '<button type="button" class="st-go" data-oto="1">音楽つきで見る</button><button type="button" class="st-go st-quiet">音楽なしで見る</button>' : '<button type="button" class="st-go">あらすじを見る</button>') +
       '<button type="button" class="st-skipnow">あらすじをとばす</button><a class="st-modoru" href="../index.html">‹ 十本の劇にもどる</a></div>' +
       '<div class="st-text" aria-live="polite"></div>' +
       '<div class="st-bar"><button type="button" class="st-back" aria-label="前の場面へ">‹ もどる</button><div class="st-dots"></div>' +
-      '<button type="button" class="st-tch" aria-pressed="false">先生向け</button><button type="button" class="st-skip">とばす ›</button></div>' +
+      (BG ? '<button type="button" class="st-snd"></button>' : '') + '<button type="button" class="st-tch" aria-pressed="false">先生向け</button><button type="button" class="st-skip">とばす ›</button></div>' +
       '<div class="st-hint">画面を押すと、次へ</div>';
     document.body.appendChild(root);
     layers = root.querySelectorAll('.st-bg');
     var d = root.querySelector('.st-dots');
-    root.querySelectorAll('.st-go').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); begin(); }); });
+    root.querySelectorAll('.st-go').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); snd = b.getAttribute('data-oto') === '1'; if (BG) { BG.rewind(); } sndSet(); begin(); }); });
     root.querySelector('.st-skipnow').addEventListener('click', function (e) { e.stopPropagation(); close(); });
     root.querySelector('.st-skip').addEventListener('click', function (e) { e.stopPropagation(); close(); });
     root.querySelector('.st-back').addEventListener('click', function (e) { e.stopPropagation(); go(cur - 1); });
+    if (BG) root.querySelector('.st-snd').addEventListener('click', function (e) { e.stopPropagation(); snd = !snd; sndSet(); });
     var tb = root.querySelector('.st-tch');
     function tchLabel() { tb.setAttribute('aria-pressed', tch ? 'true' : 'false'); tb.classList.toggle('on', tch); }
     tchLabel();
@@ -124,6 +126,7 @@
     if (want || parts.length) raf = requestAnimationFrame(tick); else cx.clearRect(0, 0, w, h);
   }
 
+  function sndSet() { if (!BG) return; var b = root.querySelector('.st-snd'); b.textContent = snd ? '♪ 止める' : '♪ 流す'; b.setAttribute('aria-label', snd ? '音楽を止める' : '音楽を流す'); if (snd) BG.on(); else BG.off(); }
   function begin() {
     ls('geki_story_' + G.id, '1');
     root.classList.add('playing'); cur = -1; go(0);
@@ -138,7 +141,7 @@
     setTimeout(function () { var b = root.querySelector('.st-go'); if (b) b.focus(); }, 50);
   }
   function close(to) {
-    open = false; want = 0;
+    open = false; want = 0; if (BG) BG.off();
     root.classList.remove('show', 'playing'); document.documentElement.classList.remove('st-lock');
     hidden.forEach(function (el) { el.inert = false; }); hidden = [];
     if (to) { var el = document.getElementById(to); if (el) el.scrollIntoView({ block: 'start' }); }

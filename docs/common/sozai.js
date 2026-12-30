@@ -21,5 +21,5 @@ window.Sozai={
  haikei:function(){pics(G.haikei.map(function(h){return [h[0],h[1],h[2]];}),true);},
  still:function(){pics([['title','題名の絵','ポスターやプログラムの表紙に']].concat(G.stills.map(function(s){return [s.id,s.ch||s.lines[0].replace(/<[^>]+>/g,'').slice(0,24),s.lines.join('').replace(/<[^>]+>/g,'')];})));},
  ishou:function(){$('sheet').innerHTML=has('sheet')?'<img class="wide" src="img/sheet.jpg" alt="衣装の絵">':'';$('tb').innerHTML='<tr><th>役</th><th>衣装と目じるし</th></tr>'+G.ishou.map(function(x){return '<tr><td class="role">'+esc(x[0])+'</td><td>'+esc(x[1])+'</td></tr>';}).join('');},
- oto:function(){$('tb').innerHTML='<tr><th>場</th><th>きっかけ</th><th>音</th></tr>'+G.oto.map(function(x){return '<tr><td>'+esc(x[0])+(LONG.indexOf(x[0])>=0?'（長い版）':'')+'</td><td>'+esc(x[1])+'</td><td>'+esc(x[2])+'</td></tr>';}).join('');}
+ oto:function(){$('tb').innerHTML='<tr><th>場</th><th>きっかけ</th><th>音</th></tr>'+G.oto.map(function(x){return '<tr><td>'+esc(x[0])+(LONG.indexOf(x[0])>=0?'（長い版）':'')+'</td><td>'+esc(x[1])+'</td><td>'+esc(x[2])+GekiBgm.cell(x[0],x[1])+'</td></tr>';}).join('');GekiBgm.page();}
 };})();
