@@ -154,7 +154,7 @@ nav.pages a.on{background:var(--gold);color:#2a1c00}
 li{margin:5px 0}.tablewrap table{min-width:0}
 @media print{nav.pages,.tabs,button,footer{display:none!important}html,body{background:#fff;color:#000}section.card{border:0;background:#fff;break-inside:avoid}h2,.pics figcaption b,th{color:#000}}
 
-/* ===== まくあけ（2026-12-30）：角丸のカードをやめ、上演プログラムの見た目に ===== */
+/* ===== THE ENCORE THEATER（2026-12-30）：角丸のカードをやめ、上演プログラムの見た目に ===== */
 html{scroll-padding-top:74px}html,body{font-size:18px}
 :root{--rule:color-mix(in srgb,var(--gold),transparent 62%);--min:"Shippori Mincho B1","BIZ UDPMincho","Hiragino Mincho ProN","Yu Mincho",serif}
 body *{border-radius:0!important}
