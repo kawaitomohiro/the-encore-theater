@@ -152,6 +152,10 @@
   try{if(sessionStorage.getItem('mita_mirai'))window.__noSplash=1;sessionStorage.setItem('mita_mirai','1')}catch(e){}
   /* はじめて開いた人には、トップ画面のあとにあらすじを出す */
   var hs=location.hash;if(/^#(haiyaku|word|riyou|story)$/.test(hs)){window.__noSplash=1;if(hs!='#story')window.__noStory=1}
+  /* #word などで来た時、中身があとから組み上がって場所がずれるので、手で動かすまでは合わせ直す */
+  if(/^#(haiyaku|word|riyou)$/.test(hs)){var saw=0,fit=function(){var el=document.getElementById(hs.slice(1));if(!saw&&el&&location.hash===hs)el.scrollIntoView({block:'start',behavior:'instant'});};
+    ['wheel','touchstart','pointerdown','keydown'].forEach(function(t){addEventListener(t,function(){saw=1;},{once:true,passive:true});});
+    setTimeout(fit,0);setTimeout(fit,600);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(fit,50);});}
   function afterSplash(){ if(hs=='#story'||!window.__noStory && !GekiStory.seen()) GekiStory.show(); }
   if(window.__noSplash){sp.remove();afterSplash();}else{setTimeout(function(){sp.classList.add('hide');afterSplash();setTimeout(function(){sp.remove();},1600);},2600);}
   document.getElementById('storyBtn').addEventListener('click',function(){GekiStory.show();});
