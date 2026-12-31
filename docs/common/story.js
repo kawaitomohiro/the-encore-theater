@@ -75,7 +75,7 @@
     if (s.end) {
       box.className = 'st-text st-end';
       box.innerHTML = G.ending.map(function (t, j) { return '<p class="l" style="--d:' + j + '">' + t + '</p>'; }).join('') +
-        '<p class="l st-big" style="--d:' + (G.ending.length + .4) + '">この続きは、台本で。</p>' +
+        '<p class="l st-big" style="--d:' + (G.ending.length + .4) + '">おしまい</p>' +
         '<p class="l" style="--d:' + (G.ending.length + 1) + '"><button type="button" class="st-tohai">人数を入れて台本を見る</button> <button type="button" class="st-again">もう一度見る</button></p>';
       box.querySelector('.st-tohai').addEventListener('click', function (e) { e.stopPropagation(); close('haiyaku'); });
       box.querySelector('.st-again').addEventListener('click', function (e) { e.stopPropagation(); go(0); });
@@ -83,7 +83,7 @@
       box.className = 'st-text';
       var first = !!s.ch && (i === 0 || !prevWasBack), wait = first ? 2.5 : 0.4;
       var h = '<div class="k l" style="--d:' + (wait - 0.2) + '">' + s.chap + '</div>';
-      s.lines.forEach(function (t, j) { h += '<p class="l" style="--d:' + (wait + j * 1.1) + '">' + t + '</p>'; });
+      s.lines.forEach(function (t, j) { h += '<p class="l' + (/[^\s　。、!?>]<q>|、<q>[^<]*<\/q>[^\s　]|<\/q>[^\s　<]/.test(t) ? ' st-in' : '') + '" style="--d:' + (wait + j * 1.1) + '">' + t + '</p>'; });
       if (tch && s.tip) h += '<div class="st-tip l" style="--d:' + (wait + s.lines.length * 1.1) + '"><b>演じ方のコツ</b>' + s.tip + '</div>';
       box.innerHTML = h;
       var cp = root.querySelector('.st-chap');
@@ -91,12 +91,17 @@
       if (first) { var m = s.ch.split('　'); cp.innerHTML = (m[1] ? '<small>' + m[0] + '</small>' : '') + '<span>' + (m[1] || m[0]) + '</span>'; cp.classList.add('on'); }
     }
     root.classList.toggle('ending', !!s.end);
+    makuEnd(!!s.end);
     root.querySelector('.st-prog i').style.width = (i / (SCENES.length - 1) * 100) + '%';
     root.querySelector('.st-dots').textContent = s.end ? '' : (i + 1) + ' / ' + (SCENES.length - 1);
     fxLevel(s.p || 0);
     root.querySelector('.st-back').style.visibility = i > 0 ? 'visible' : 'hidden';
     root.querySelector('.st-hint').style.display = s.end ? 'none' : '';
   }
+
+  /* 終わりは幕が閉じ、言葉だけが残る。もどる・閉じる時は幕を開ける */
+  var mt = 0;
+  function makuEnd(e) { var C = window.Kaien && Kaien.main; if (!C || !root) return; clearTimeout(mt); if (e) { C.aim = 0; mt = setTimeout(function () { root.classList.add('maku'); }, reduce ? 0 : 1000); } else { root.classList.remove('maku'); C.aim = 1; } }
 
   function go(i) {
     if (i < 0 || i >= SCENES.length || i === cur || lock) return;
@@ -141,7 +146,8 @@
     setTimeout(function () { var b = root.querySelector('.st-go'); if (b) b.focus(); }, 50);
   }
   function close(to) {
-    open = false; want = 0; if (BG) BG.off();
+    if (!root) return;
+    open = false; want = 0; if (BG) BG.off(); makuEnd(false);
     root.classList.remove('show', 'playing'); document.documentElement.classList.remove('st-lock');
     hidden.forEach(function (el) { el.inert = false; }); hidden = [];
     if (to) { var el = document.getElementById(to); if (el) el.scrollIntoView({ block: 'start' }); }
