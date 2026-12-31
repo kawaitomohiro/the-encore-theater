@@ -1,6 +1,6 @@
-/* あらすじ（紙芝居）9本共通。絵は img/<id>.jpg・無い絵は文字だけで進む */
+/* あらすじ（紙芝居）トモリ以外の18本共通。5本は GEKI.hon に台本の場所の名前を入れる。絵は img/<id>.jpg・無い絵は文字だけで進む */
 (function () {
-  var G = window.GEKI, has = function (n) { return G.img.indexOf(n) >= 0; }, last = "title";
+  var G = window.GEKI, HON = G.hon || 'haiyaku', has = function (n) { return G.img.indexOf(n) >= 0; }, last = "title";
   var SCENES = (G.arasuji && G.arasuji.length ? G.arasuji : G.stills).map(function (x, i) { if (has(x.id) || G.arasuji && G.arasuji.length) last = x.id; return { bg: "img/" + last + ".jpg", ch: x.ch, fx: 50, p: 1, lines: x.lines, tip: x.tip }; });
   SCENES.push({ end: true, bg: "img/" + last + ".jpg", p: 2 });
   (function () { var c = ''; SCENES.forEach(function (x) { if (x.ch) c = x.ch; x.chap = c; }); })();
@@ -28,8 +28,8 @@
     layers = root.querySelectorAll('.st-bg');
     var d = root.querySelector('.st-dots');
     root.querySelectorAll('.st-go').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); snd = b.getAttribute('data-oto') === '1'; if (BG) { BG.rewind(); } sndSet(); begin(); }); });
-    root.querySelector('.st-skipnow').addEventListener('click', function (e) { e.stopPropagation(); close('haiyaku'); });
-    root.querySelector('.st-skip').addEventListener('click', function (e) { e.stopPropagation(); close('haiyaku'); });
+    root.querySelector('.st-skipnow').addEventListener('click', function (e) { e.stopPropagation(); close(HON); });
+    root.querySelector('.st-skip').addEventListener('click', function (e) { e.stopPropagation(); close(HON); });
     root.querySelector('.st-back').addEventListener('click', function (e) { e.stopPropagation(); go(cur - 1); });
     if (BG) root.querySelector('.st-snd').addEventListener('click', function (e) { e.stopPropagation(); snd = !snd; sndSet(); });
     var tb = root.querySelector('.st-tch');
@@ -76,8 +76,8 @@
       box.className = 'st-text st-end';
       box.innerHTML = G.ending.map(function (t, j) { return '<p class="l" style="--d:' + j + '">' + t + '</p>'; }).join('') +
         '<p class="l st-big" style="--d:' + (G.ending.length + .4) + '">おしまい</p>' +
-        '<p class="l" style="--d:' + (G.ending.length + 1) + '"><button type="button" class="st-tohai">人数を入れて台本を見る</button> <button type="button" class="st-again">もう一度見る</button></p>';
-      box.querySelector('.st-tohai').addEventListener('click', function (e) { e.stopPropagation(); close('haiyaku'); });
+        '<p class="l" style="--d:' + (G.ending.length + 1) + '"><button type="button" class="st-tohai">' + (G.hon ? '台本を見る' : '人数を入れて台本を見る') + '</button> <button type="button" class="st-again">もう一度見る</button></p>';
+      box.querySelector('.st-tohai').addEventListener('click', function (e) { e.stopPropagation(); close(HON); });
       box.querySelector('.st-again').addEventListener('click', function (e) { e.stopPropagation(); go(0); });
     } else {
       box.className = 'st-text';
