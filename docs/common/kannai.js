@@ -13,13 +13,23 @@ else if(kita=='maku'&&!still)setTimeout(function(){C.aim=1},120);else{C.aim=1;C.
 if(kita=='kurai'&&!still){D.style.transition='none';D.classList.add('on');requestAnimationFrame(function(){requestAnimationFrame(function(){D.style.transition='';D.classList.add('ake');D.classList.remove('on')})})}}
 R.classList.remove('shimaru');
 /* 切りかえ：劇場の入口と劇のあいだは幕、同じ劇の中は照明を落とす */
-var yuki=false;function go(u,k){if(yuki)return;yuki=true;mem('km',k);if(still){location.href=u;return}if(k=='maku')C.aim=0;else{D.classList.remove('ake');D.classList.add('on')}setTimeout(function(){location.href=u},k=='maku'?760:240)}
+var yuki=false;function go(u,k){if(yuki)return;yuki=true;R.classList.add('iku');mem('km',k);if(still){location.href=u;return}if(k=='maku')C.aim=0;else{D.classList.remove('ake');D.classList.add('on')}setTimeout(function(){location.href=u},k=='maku'?760:240)}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target=='_blank'||a.hasAttribute('download'))return;
 var u=new URL(a.href);if(u.protocol!=location.protocol||u.host!=location.host||u.pathname.slice(-5)!='.html'&&u.pathname.slice(-1)!='/'||u.pathname==location.pathname)return;
 e.preventDefault();var d=function(p){return p.slice(0,p.lastIndexOf('/')+1).replace(/\/tomori\/pages\/$/,'/tomori/')},shien=/\/shien\//.test(u.pathname)&&/\/shien\//.test(location.pathname);
 var b=document.getElementById('bk');if(b)b.classList.remove('on');go(a.href,d(u.pathname)!=d(location.pathname)||shien?'maku':'kurai')});
-addEventListener('pageshow',function(e){if(e.persisted){yuki=false;mem('km',null);C.aim=1;D.classList.remove('on')}});
+addEventListener('pageshow',function(e){if(e.persisted){yuki=false;R.classList.remove('iku');mem('km',null);C.aim=1;D.classList.remove('on')}});
 K.go=go;if(top)return;
+/* 上の帯：トップへもどるボタンは、どのページでも左上の同じ所。いまいる場所と、もくじも出す */
+(function(){var p=location.pathname,sh=/\/shien\//.test(p),pg=/\/tomori\/pages\//.test(p),f=p.slice(p.lastIndexOf('/')+1).replace('.html',''),id=sh?(f=='index'?'':f):p.split('/').slice(pg?-3:-2)[0],main=sh||f==''||f=='index',tt=document.title.split('｜'),home=(pg?'../../':'../')+'index.html'+(id?'#'+id:'');
+var t=mk('div','tob'),esc=function(s){return s.replace(/[&<]/g,function(c){return c=='&'?'&amp;':'&lt;'})};
+var L=[].slice.call(document.querySelectorAll('nav.pages a,nav.pubnav a'));if(pg)L=L.filter(function(a){return !/台本のページへ/.test(a.textContent)});
+t.innerHTML='<a class="ie" href="'+home+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z" fill="currentColor"/></svg>トップへ<span>もどる</span></a><div class="ima">'+(main?'<b>'+esc(tt[0])+'</b>':'<a href="'+(pg?'../':'')+'index.html">'+esc(tt[1]||tt[0])+'</a><i aria-hidden="true">›</i><b class="ko">'+esc(tt[0])+'</b>')+'</div>'+(L.length?'<button type="button" class="mk" aria-expanded="false" aria-controls="tobm">もくじ</button>':'')+'<em aria-hidden="true">THE ENCORE THEATER</em>';
+if(L.length){var m=mk('nav','tobm');m.hidden=true;m.setAttribute('aria-label','この劇のもくじ');if(!document.querySelector('nav.pages'))t.classList.add('itsumo');
+if(pg)L.unshift((function(){var a=mk('a');a.setAttribute('href','../index.html#haiyaku');a.textContent='配役と台本';return a})());
+L.forEach(function(a){var c=mk('a');c.setAttribute('href',a.getAttribute('href'));c.textContent=a.textContent.trim();if(new URL(a.href).pathname==p&&!main)c.className='on';c.onclick=function(){sm(false);if(a.id){a.click();return false}};m.appendChild(c)});
+var mb=t.querySelector('.mk'),sm=function(o){m.hidden=!o;mb.setAttribute('aria-expanded',o);mb.textContent=o?'とじる':'もくじ'};mb.onclick=function(){sm(m.hidden)};document.addEventListener('click',function(e){if(!m.hidden&&!t.contains(e.target))sm(false)});document.addEventListener('keydown',function(e){if(e.key=='Escape'&&!m.hidden){sm(false);mb.focus()}});t.appendChild(m)}
+B.insertBefore(t,B.firstChild);R.classList.add('tobi')})();
 /* 見える所まで来たら、明かりがつく */
 if(window.IntersectionObserver&&!still){var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});[].forEach.call(document.querySelectorAll('main>section,.juppon,.lt>a'),function(s){s.classList.add('mi');io.observe(s)});addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('.mi'),function(s){s.classList.add('on')})})}
 /* 素材のページの上にも、光の粒 */

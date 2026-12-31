@@ -16,20 +16,20 @@
     root.innerHTML =
       '<div class="st-amb"></div><div class="st-bg"></div><div class="st-bg"></div><div class="st-shade"></div><canvas class="st-fx" aria-hidden="true"></canvas><div class="st-chap" aria-hidden="true"></div><div class="st-prog"><i></i></div>' +
       '<div class="st-start"><div class="st-sub">どんなお話？</div>' +
-      '<p>あらすじを、絵本のように見られます。画面を押すと進みます。</p>' +
+      '<p>あらすじを、絵本のように、終わりまで見られます（' + (SCENES.length - 1) + '枚）。画面を押すと進みます。</p>' +
       '<p class="st-tnote">先生は、下の「先生向け」を押すと、場面ごとの演じ方のコツも出ます。</p>' +
       (BG ? '<button type="button" class="st-go" data-oto="1">音楽つきで見る</button><button type="button" class="st-go st-quiet">音楽なしで見る</button>' : '<button type="button" class="st-go">あらすじを見る</button>') +
-      '<button type="button" class="st-skipnow">あらすじをとばす</button><a class="st-modoru" href="../index.html">‹ 劇の一覧にもどる</a></div>' +
+      '<button type="button" class="st-skipnow">あらすじを見ないで、台本へ</button></div>' +
       '<div class="st-text" aria-live="polite"></div>' +
-      '<div class="st-bar"><button type="button" class="st-back" aria-label="前の場面へ">‹ もどる</button><div class="st-dots"></div>' +
-      (BG ? '<button type="button" class="st-snd"></button>' : '') + '<button type="button" class="st-tch" aria-pressed="false">先生向け</button><button type="button" class="st-skip">とばす ›</button></div>' +
+      '<div class="st-bar"><button type="button" class="st-back" aria-label="前の場面へ">‹ 前へ</button><div class="st-dots"></div>' +
+      (BG ? '<button type="button" class="st-snd"></button>' : '') + '<button type="button" class="st-tch" aria-pressed="false">先生向け</button><button type="button" class="st-skip">台本へ ›</button></div>' +
       '<div class="st-hint">画面を押すと、次へ</div>';
     document.body.appendChild(root);
     layers = root.querySelectorAll('.st-bg');
     var d = root.querySelector('.st-dots');
     root.querySelectorAll('.st-go').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); snd = b.getAttribute('data-oto') === '1'; if (BG) { BG.rewind(); } sndSet(); begin(); }); });
-    root.querySelector('.st-skipnow').addEventListener('click', function (e) { e.stopPropagation(); close(); });
-    root.querySelector('.st-skip').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    root.querySelector('.st-skipnow').addEventListener('click', function (e) { e.stopPropagation(); close('haiyaku'); });
+    root.querySelector('.st-skip').addEventListener('click', function (e) { e.stopPropagation(); close('haiyaku'); });
     root.querySelector('.st-back').addEventListener('click', function (e) { e.stopPropagation(); go(cur - 1); });
     if (BG) root.querySelector('.st-snd').addEventListener('click', function (e) { e.stopPropagation(); snd = !snd; sndSet(); });
     var tb = root.querySelector('.st-tch');
@@ -52,7 +52,7 @@
       if (!open) return;
       if (e.key === 'Escape') { close(); return; }
       if (!root.classList.contains('playing')) return;
-      if ((e.key === ' ' || e.key === 'Enter') && e.target.closest && e.target.closest('button')) return;
+      if ((e.key === ' ' || e.key === 'Enter') && e.target.closest && e.target.closest('button,a')) return;
       if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); go(cur + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
     });
@@ -140,7 +140,7 @@
     if (!root) build();
     ls('geki_story_' + G.id, '1');
     open = true; top = window.scrollY; document.documentElement.classList.add('st-lock');
-    hidden = []; Array.prototype.forEach.call(document.body.children, function (el) { if (el !== root && el.id !== 'splash' && el.tagName !== 'SCRIPT') { el.inert = true; hidden.push(el); } });
+    hidden = []; Array.prototype.forEach.call(document.body.children, function (el) { if (el !== root && el.id !== 'splash' && el.id !== 'tob' && el.tagName !== 'SCRIPT') { el.inert = true; hidden.push(el); } });
     root.classList.remove('playing', 'ending'); root.classList.add('show');
     root.querySelector('.st-text').innerHTML = ''; cur = -1;
     setTimeout(function () { var b = root.querySelector('.st-go'); if (b) b.focus(); }, 50);

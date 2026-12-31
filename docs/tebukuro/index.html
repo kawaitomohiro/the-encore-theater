@@ -16,20 +16,20 @@
 <div id="splash" aria-hidden="true"><div class="va"></div><div class="cu l"></div><div class="cu r"></div><h1><span>手ぶくろの</span><span>約束</span></h1><p>手ぶくろごしの、ぱん。それが、二人のあいさつ。</p></div>
 
 <header class="hero"><div class="him" style="background-image:url(img/title.jpg)"></div><div class="hsh"></div><canvas class="hfx" aria-hidden="true"></canvas>
-  <a class="modoru" href="../index.html#tebukuro">‹ 劇の一覧にもどる</a><a class="hbr" href="../index.html">THE ENCORE THEATER</a>
+  
   <div class="hti"><h1><span>手ぶくろの</span><span>約束</span></h1><p class="hca">手ぶくろごしの、ぱん。それが、二人のあいさつ。</p>
   <div class="acts"><button type="button" id="storyBtn">あらすじを見る</button><a href="#haiyaku">人数を入れて台本を作る</a></div>
   <p class="hin"><span class="nb">〜いちばん先の、白い花〜</span><span class="nb">ふつうの版 約<span id="tS"></span>分・20〜80人</span><span class="nb">長い版 約<span id="tL"></span>分・40〜140人</span></p></div>
 </header>
 <nav class="pages">
-  <a class="top" href="../index.html#tebukuro">‹ 劇の一覧にもどる</a>
   <a href="#story" id="storyNav">あらすじ</a>
   <a href="#haiyaku">配役と台本</a>
+  <a href="#word">Wordで出す</a>
   <a href="butai.html">舞台</a>
   <a href="haikei.html">背景</a>
   <a href="still.html">場面の絵</a>
   <a href="ishou.html">衣装</a>
-  <a href="oto.html">音</a>
+  <a href="oto.html">BGM・音</a>
   <a href="#riyou">使うときの約束</a>
 </nav>
 
@@ -54,6 +54,7 @@
   </div>
   <input type="range" id="nRange" min="20" max="140" value="40" aria-label="人数">
   <div class="summary" id="summary"></div>
+  <p class="sugu"><a href="#word">この人数で、Wordの台本を出す</a></p>
   <p class="note">人数が少ないときは、小さな役のセリフをほかの役がまとめて言います（兼ね役）。多いときは、主な役を場面ごとに交代（①②③…）し、もっと多いときは「<span id="nn"></span>」（場面のつなぎの群読）がふえます。どの人数でも、全員にセリフが2つ以上あります。もとの台本は<span id="nb"></span>人です。</p>
 </section>
 
@@ -75,7 +76,7 @@
   <div class="script" id="script"></div>
 </section>
 
-<section class="card">
+<section class="card" id="word">
   <h2><i>四</i>Wordで出す</h2>
   <p>縦書き・A4の台本（表紙・配役表・登場場面一覧・舞台図つき）を作ります。上演時間の目安は <b id="jikan"></b> です（字の数から出した見こみ。まだ読み合わせで計っていません）。Wordでセリフ・ト書き・役名をそのまま直せます。</p>
   <p><label class="ck"><input type="checkbox" id="mark" checked> 見直したい所に黄色の印をつける</label>　<label class="ck"><input type="checkbox" id="zuck" checked> 舞台図も入れる</label></p>
@@ -150,7 +151,8 @@
   /* 同じ日に一度見た題字は、もう出さない（素材のページからもどった時に待たせない） */
   try{if(sessionStorage.getItem('mita_tebukuro'))window.__noSplash=1;sessionStorage.setItem('mita_tebukuro','1')}catch(e){}
   /* はじめて開いた人には、トップ画面のあとにあらすじを出す */
-  function afterSplash(){ if(!window.__noStory && !GekiStory.seen()) GekiStory.show(); }
+  var hs=location.hash;if(/^#(haiyaku|word|riyou|story)$/.test(hs)){window.__noSplash=1;if(hs!='#story')window.__noStory=1}
+  function afterSplash(){ if(hs=='#story'||!window.__noStory && !GekiStory.seen()) GekiStory.show(); }
   if(window.__noSplash){sp.remove();afterSplash();}else{setTimeout(function(){sp.classList.add('hide');afterSplash();setTimeout(function(){sp.remove();},1600);},2600);}
   document.getElementById('storyBtn').addEventListener('click',function(){GekiStory.show();});
   document.getElementById('storyNav').addEventListener('click',function(e){e.preventDefault();GekiStory.show();});

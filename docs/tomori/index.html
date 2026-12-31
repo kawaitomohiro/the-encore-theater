@@ -155,15 +155,14 @@ html.st-lock,html.st-lock body{overflow:hidden}
 <div id="splash" aria-hidden="true"><h1><span>トモリの火が</span><span>消えた夜</span></h1><p>火の消えた町で、もう一度、明かりをともす物語。</p></div>
 
 <header class="hero"><div class="him" style="background-image:url(img/title.jpg)"></div><div class="hsh"></div><canvas class="hfx" aria-hidden="true"></canvas>
-  <a class="modoru" href="../index.html#tomori">‹ 劇の一覧にもどる</a><a class="hbr" href="../index.html">THE ENCORE THEATER</a>
   <div class="hti"><h1><span>トモリの火が</span><span>消えた夜</span></h1><p class="hca">火の消えた町で、もう一度、明かりをともす物語。</p>
   <div class="acts"><button type="button" id="storyBtn">あらすじを見る</button><a href="#haiyaku">人数を入れて台本を作る</a></div>
   <p class="hin"><span class="nb">〜わすれても、ともだち〜</span><span class="nb">約40分・20〜140人</span><span class="nb">曲と動きの図つき</span></p></div>
 </header>
 <nav class="pages">
-  <a class="top" href="../index.html#tomori">‹ 劇の一覧にもどる</a>
   <a href="#story" id="storyNav">あらすじ</a>
   <a href="#haiyaku">配役と台本</a>
+  <a href="#word">Wordで出す</a>
   <a href="pages/butai.html">舞台</a>
   <a href="pages/haikei.html">背景</a>
   <a href="pages/ongaku.html">音楽</a>
@@ -190,7 +189,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
     <span>人（20〜140人）</span>
   </div>
   <input type="range" id="nRange" min="20" max="140" value="68" aria-label="人数">
-  <div class="summary" id="summary"></div>
+  <div class="summary" id="summary"></div><p class="sugu"><a href="#word">この人数で、Wordの台本を出す</a></p>
   <p class="note">人数が少ないときは、小さな役のセリフをほかの役がまとめて言います（兼ね役）。多いときは、主な役を場面ごとに交代（①②③…）し、83人からは「星の語り部」（場面のつなぎの群読）がふえます。どの人数でも、全員にセリフが2つ以上あります。68人がもとの台本です。</p>
 </section>
 
@@ -212,7 +211,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
   <div class="script" id="script"></div>
 </section>
 
-<section class="card">
+<section class="card" id="word">
   <h2>④ Wordで出す</h2>
   <p>縦書き・A4の台本（表紙・配役表・登場場面一覧つき）を作ります。上演時間の目安は <b id="jikan">約40分</b> です。Wordでセリフ・ト書き・役名をそのまま直せます。</p>
   <p><label class="ck"><input type="checkbox" id="mark" checked> 見直したい所に黄色の印をつける</label></p>
@@ -281,7 +280,8 @@ html.st-lock,html.st-lock body{overflow:hidden}
   var sp=document.getElementById('splash');
   try{if(sessionStorage.getItem('mita_tomori'))window.__noSplash=1;sessionStorage.setItem('mita_tomori','1')}catch(e){}
   /* はじめて開いた人には、トップ画面のあとにあらすじを出す */
-  function afterSplash(){ if(!window.__noStory && !TomoriStory.seen()) TomoriStory.show(); }
+  var hs=location.hash;if(/^#(haiyaku|word|riyou|story)$/.test(hs)){window.__noSplash=1;if(hs!='#story')window.__noStory=1}
+  function afterSplash(){ if(hs=='#story'||!window.__noStory && !TomoriStory.seen()) TomoriStory.show(); }
   if(window.__noSplash){sp.remove();afterSplash();}else{setTimeout(function(){sp.classList.add('hide');afterSplash();setTimeout(function(){sp.remove();},1600);},2600);}
   document.getElementById('storyBtn').addEventListener('click',function(){TomoriStory.show();});
   document.getElementById('storyNav').addEventListener('click',function(e){e.preventDefault();TomoriStory.show();});
