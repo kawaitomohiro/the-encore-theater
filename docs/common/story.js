@@ -19,7 +19,7 @@
       '<p>あらすじを、絵本のように見られます。画面を押すと進みます。</p>' +
       '<p class="st-tnote">先生は、下の「先生向け」を押すと、場面ごとの演じ方のコツも出ます。</p>' +
       (BG ? '<button type="button" class="st-go" data-oto="1">音楽つきで見る</button><button type="button" class="st-go st-quiet">音楽なしで見る</button>' : '<button type="button" class="st-go">あらすじを見る</button>') +
-      '<button type="button" class="st-skipnow">あらすじをとばす</button><a class="st-modoru" href="../index.html">‹ 十本の劇にもどる</a></div>' +
+      '<button type="button" class="st-skipnow">あらすじをとばす</button><a class="st-modoru" href="../index.html">‹ 劇の一覧にもどる</a></div>' +
       '<div class="st-text" aria-live="polite"></div>' +
       '<div class="st-bar"><button type="button" class="st-back" aria-label="前の場面へ">‹ もどる</button><div class="st-dots"></div>' +
       (BG ? '<button type="button" class="st-snd"></button>' : '') + '<button type="button" class="st-tch" aria-pressed="false">先生向け</button><button type="button" class="st-skip">とばす ›</button></div>' +
